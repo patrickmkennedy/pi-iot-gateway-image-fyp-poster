@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>A Plug-and-Play IoT Security Gateway for SMEs - Patrick Kennedy</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reset.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
+	<link rel="stylesheet" href="src/css/shared.css">
+	<link rel="stylesheet" href="src/css/presentation.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+	<!-- STACK 1: Title / Introduction / Aims / Methodology / Hardware / How It Works -->
+	<section>
+
+		<section id="title">
+			<div class="title-slide">
+				<div class="title-qr">
+					<img src="src/images/link-qr-code.png" alt="GitHub QR code">
+				</div>
+				<img class="title-logo" src="src/images/tus-logo.png" alt="TUS Logo">
+				<div class="title-badge">
+					<div class="b-main">Pi 5</div>
+					<div class="b-sub">IoT GATEWAY</div>
+				</div>
+				<h1 class="title-h1">A Plug-and-Play IoT Security Gateway for SMEs</h1>
+				<div class="title-sub">OpenWrt + Snort 3 on a &euro;66 Raspberry Pi 5</div>
+				<div class="title-author">
+					<a href="https://github.com/patrickmkennedy" target="_blank">Patrick Kennedy</a><br>
+					B.Sc Computer Networks and Systems Management, <a href="https://www.tus.ie" target="_blank">TUS</a><br>
+					Supervisor: Mark Curtin
+				</div>
+				<div style="color:var(--slate);font-size:0.38em;margin-top:4px">April 26, 2026</div>
+			</div>
+		</section>
+
+		<section id="introduction">
+			<div id="stack-1" class="slide">
+				<div class="slide-header"><h2>Introduction</h2></div>
+				<div class="teal-rule"></div>
+				<div class="slide-body">
+					<div class="body-text">
+						<p>Small and medium sized enterprises increasingly rely on consumer-grade Internet of Things (IoT) devices: smart cameras, plugs, voice assistants and payment terminals. These devices ship with weak default settings and rarely receive firmware updates. Yet they sit on the same network as office computers, servers and payment systems.</p>
+						<p>An IoT device is often the weakest link in an otherwise well-secured network. No matter how sophisticated the rest of the infrastructure, a single compromised device - a cheap smart plug or voice assistant - can give an attacker a foothold into the entire business.</p>
+						<p>Enterprise security appliances exist to address this, but they are too expensive and too complex for an SME without a dedicated IT team. This project closes that gap with a single Raspberry Pi 5.</p>
+					</div>
+					<div class="bq">
+						<p>"55% of SMEs have no defined cyber-security strategy."</p>
+						<cite>(Sukumar et al., 2023)</cite>
+					</div>
+				</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+		<section id="aims-objectives">
+			<div class="slide">
+				<div class="slide-header"><h2>Aims &amp; Objectives</h2></div>
+				<div class="teal-rule"></div>
+				<div class="slide-body">
+					<div class="aim">Aim: <span>Build a plug-and-play IoT security gateway for an SME with no IT staff to install safely.</span></div>
+					<div class="obj-list">
+						<div class="obj-row">
+							<div class="obj-num">1</div>
+							<div class="obj-text"><strong>Segment</strong> IoT onto a separate Wi-Fi network</div>
+						</div>
+						<div class="obj-row">
+							<div class="obj-num">2</div>
+							<div class="obj-text"><strong>Detect</strong> common attacks: brute-force, scanning, Mirai</div>
+						</div>
+						<div class="obj-row">
+							<div class="obj-num">3</div>
+							<div class="obj-text"><strong>Respond and log</strong> automatically without operator intervention</div>
+						</div>
+						<div class="obj-row">
+							<div class="obj-num">4</div>
+							<div class="obj-text"><strong>Present</strong> a non-technical dashboard</div>
+						</div>
+						<div class="obj-row">
+							<div class="obj-num">5</div>
+							<div class="obj-text"><strong>Deploy</strong> in under 5 minutes via a wizard</div>
+						</div>
+					</div>
+				</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+		<section id="methodology">
+			<div class="img-slide">
+				<div class="slide-header"><h2>Methodology</h2></div>
+				<div class="teal-rule"></div>
+				<div class="img-body">
+					<img src="src/images/methodology.png" alt="Methodology diagram">
+				</div>
+				<div class="img-caption">Process aligned with ISO/IEC/IEEE 29119; threats per OWASP IoT Top 10 and NIST SP 800-213.</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+		<section id="hardware">
+			<div class="slide">
+				<div class="slide-header"><h2>Hardware / &euro;66</h2></div>
+				<div class="teal-rule"></div>
+				<div class="slide-body">
+					<table class="hw-table">
+						<thead>
+							<tr><th>Component</th><th>Spec</th><th class="cost">Cost</th></tr>
+						</thead>
+						<tbody>
+							<tr><td>Pi 5</td><td class="spec">2 GB</td><td class="cost">&euro;35</td></tr>
+							<tr><td>microSD</td><td class="spec">32 GB</td><td class="cost">&euro;8</td></tr>
+							<tr><td>USB-C PSU</td><td class="spec">5V/5A</td><td class="cost">&euro;12</td></tr>
+							<tr><td>Enclosure</td><td class="spec">vented</td><td class="cost">&euro;8</td></tr>
+							<tr><td>Cable</td><td class="spec">Cat5e 1m</td><td class="cost">&euro;3</td></tr>
+						</tbody>
+						<tfoot>
+							<tr><td>TOTAL</td><td></td><td class="cost">&euro;66</td></tr>
+						</tfoot>
+					</table>
+				</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+		<section id="how-it-works">
+			<div class="slide">
+				<div class="slide-header"><h2>How It Works / 5 Minutes</h2></div>
+				<div class="teal-rule"></div>
+				<div class="slide-body">
+					<div class="steps-grid">
+						<div class="step-card">
+							<div class="step-num" style="background:var(--teal)">1</div>
+							<div class="step-label" style="color:var(--teal)">PLUG IN</div>
+							<div class="step-desc">Pi to ISP router via Ethernet</div>
+						</div>
+						<div class="step-card">
+							<div class="step-num" style="background:var(--navy2)">2</div>
+							<div class="step-label" style="color:var(--navy2)">POWER ON</div>
+							<div class="step-desc">Pi broadcasts setup network</div>
+						</div>
+						<div class="step-card">
+							<div class="step-num" style="background:var(--amber)">3</div>
+							<div class="step-label" style="color:var(--amber)">CONFIGURE</div>
+							<div class="step-desc">Open 192.168.99.1; set passwords</div>
+						</div>
+						<div class="step-card">
+							<div class="step-num" style="background:var(--green)">4</div>
+							<div class="step-label" style="color:var(--green)">DONE</div>
+							<div class="step-desc">IPS runs automatically</div>
+						</div>
+					</div>
+				</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+	</section>
+
+	<!-- STACK 2: Technology Used -->
+	<section>
+
+		<section id="technology-used">
+			<div class="img-slide">
+				<div class="slide-header"><h2>Technology Used</h2></div>
+				<div class="teal-rule"></div>
+				<div class="img-body">
+					<img src="src/images/technology.png" alt="Technology logos">
+				</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+	</section>
+
+	<!-- STACK 3: Start-up Boot Wizard -->
+	<section>
+
+		<section id="wizard-empty">
+			<div class="img-slide">
+				<div class="slide-header"><h2>Start-up Boot Wizard</h2></div>
+				<div class="teal-rule"></div>
+				<div class="img-body">
+					<img src="src/images/wizard-empty.png" alt="Wizard empty form">
+				</div>
+				<div class="img-caption">The wizard launches automatically the first time you connect. Defaults are clean and the form is empty, ready for input.</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+		<section id="wizard-complete">
+			<div class="img-slide">
+				<div class="slide-header"><h2>Start-up Boot Wizard</h2></div>
+				<div class="teal-rule"></div>
+				<div class="img-body">
+					<img src="src/images/wizard-complete.png" alt="Wizard completed form">
+				</div>
+				<div class="img-caption">Live password complexity validation (green ticks). Submitting writes the config and the gateway is ready. No terminal, no SSH, no LuCI required.</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+	</section>
+
+	<!-- STACK 4: System Architecture -->
+	<section>
+
+		<section id="system-architecture">
+			<div class="img-slide">
+				<div class="slide-header"><h2>System Architecture</h2></div>
+				<div class="teal-rule"></div>
+				<div class="img-body">
+					<img src="src/images/system-architecture.png" alt="System architecture">
+				</div>
+				<div class="img-caption">Gateway sits between the unchanged ISP router and a separate IoT Wi-Fi network. IoT devices reach the Internet only through the Pi 5 firewall and IPS.</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+	</section>
+
+	<!-- STACK 5: Findings -->
+	<section>
+
+		<section id="findings-threats">
+			<div class="img-slide">
+				<div class="slide-header"><h2>Findings - Threats Detected &amp; Mitigated</h2></div>
+				<div class="teal-rule"></div>
+				<div class="img-body">
+					<img src="src/images/findings.png" alt="Threats detected and mitigated">
+				</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+		<section id="findings-throughput">
+			<div class="img-slide">
+				<div class="slide-header"><h2>Findings - Throughput: Requested vs Delivered</h2></div>
+				<div class="teal-rule"></div>
+				<div class="img-body">
+					<img src="src/images/throughput.png" alt="Throughput chart">
+				</div>
+				<div class="img-caption">Sustained 50 Mbit/s. Pi 5 delivers requested throughput up to the 2.4 GHz HT20 wireless ceiling.</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+		<section id="findings-snort">
+			<div class="img-slide">
+				<div class="slide-header"><h2>Findings - Snort Alert Distribution: 100% Attack Detection</h2></div>
+				<div class="teal-rule"></div>
+				<div class="img-body">
+					<img src="src/images/snort-alert-distribution.png" alt="Snort alert distribution">
+				</div>
+				<div class="img-caption">100% attack detection across 95,004 alerts. All 3 controlled attacks detected; Hydra brute-force generated 99.4% of alerts.</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+		<section id="findings-wireless">
+			<div class="img-slide">
+				<div class="slide-header"><h2>Findings - Wireless Range: Pi 5 Built-in Radio</h2></div>
+				<div class="teal-rule"></div>
+				<div class="img-body">
+					<img src="src/images/wireless-range.png" alt="Wireless range chart">
+				</div>
+				<div class="img-caption">Coverage holds to 20 m, drops beyond. Built-in Pi 5 radio is the limiter; USB Wi-Fi adapter is the upgrade path.</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+		<section id="findings-requirements">
+			<div class="img-slide">
+				<div class="slide-header"><h2>Findings - Requirements Traceability: 22/22 PASS</h2></div>
+				<div class="teal-rule"></div>
+				<div class="img-body">
+					<img src="src/images/requirements-traceability.png" alt="Requirements traceability">
+				</div>
+				<div class="img-caption">22 of 22 requirements PASS. Two NFR caveats only; neither blocks the design intent.</div>
+				<div class="slide-footer">
+					<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+					<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+				</div>
+			</div>
+		</section>
+
+	</section>
+
+	<!-- CONCLUSION -->
+	<section id="conclusion">
+		<div class="slide">
+			<div class="slide-header"><h2>Conclusion</h2></div>
+			<div class="teal-rule"></div>
+			<div class="slide-body">
+				<div class="stat-row">
+					<div class="stat-box">
+						<span class="stat-num" style="color:var(--green)">100%</span>
+						<div class="stat-label">Attack detection</div>
+					</div>
+					<div class="stat-box">
+						<span class="stat-num" style="color:var(--navy)">22/22</span>
+						<div class="stat-label">Requirements PASS</div>
+					</div>
+					<div class="stat-box">
+						<span class="stat-num" style="color:var(--teal2)">&euro;66</span>
+						<div class="stat-label">Hardware cost</div>
+					</div>
+				</div>
+				<div class="conclusion-text">
+					<p>A &euro;66 Pi 5 running custom OpenWrt + Snort 3 successfully segments, detects and responds to IoT-borne threats. All 22 traceable requirements PASS.</p>
+					<p>The first-boot wizard removes the configuration burden that traditionally keeps SMEs from adopting network security tooling.</p>
+					<p style="margin-top:1.2em;font-size:0.85em;color:var(--slate)">With thanks to Mark Curtin and the TUS Limerick teaching team.</p>
+				</div>
+			</div>
+			<div class="slide-footer">
+				<span>A Plug-and-Play IoT Security Gateway for SMEs</span>
+				<span class="right">Patrick Kennedy &bull; TUS Limerick</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- STACK 7: Q&A -->
+	<section>
+		<section id="qanda">
+			<div class="title-slide">
+				<div class="title-qr">
+					<img src="src/images/link-qr-code.png" alt="GitHub QR code">
+				</div>
+				<h1 class="title-h1">Thank You</h1>
+				<div class="title-sub">Questions &amp; Answers</div>
+				<div class="title-author">
+					<a href="https://github.com/patrickmkennedy" target="_blank">github.com/patrickmkennedy</a><br>
+					April 26, 2026
+				</div>
+			</div>
+		</section>
+	</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.js"></script>
+<script>
+	Reveal.initialize({
+		controls: true,
+		progress: true,
+		history: true,
+		navigationMode: 'linear',
+		slideNumber: true,
+		swipe: true,
+		mouseWheel: true,
+		width: 1400,
+		height: 900,
+		margin: 0,
+		minScale: 0.2,
+		maxScale: 2.0,
+		transition: 'slide',
+		transitionSpeed: 'fast',
+		controlsTutorial: false,
+		center: false,
+		pdfSeparateFragments: false,
+		pdfMaxPagesPerSlide: 1,
+	});
+</script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+/* ============================================================
+   POSTER - A0 landscape print layout
+   Depends on: shared.css
+   ============================================================ */
+
+@page {
+	size: 1189mm 841mm landscape;
+	margin: 0;
+}
+
+:root {
+	--W: 1189mm;
+	--H: 841mm;
+}
+
+*  { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+	width: var(--W);
+	height: var(--H);
+	background: var(--white);
+	font-family: var(--font);
+	overflow: hidden;
+}
+
+/* ============================================================
+   POSTER SHELL
+   ============================================================ */
+
+.poster {
+	width: var(--W);
+	height: var(--H);
+	position: relative;
+	background: var(--white);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.header-bar {
+	position: absolute;
+	left: 0; top: 0;
+	width: 100%; height: 121.5mm;
+	background: var(--navy);
+}
+
+.header-teal-circle {
+	position: absolute;
+	right: 16mm; top: 5.5mm;
+	width: 86mm; height: 86mm;
+	border-radius: 50%;
+	background: var(--teal);
+	border: 1.2mm solid var(--teal2);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.circle-pi5 {
+	color: var(--white);
+	font-size: 18pt;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.circle-sub {
+	color: var(--white);
+	font-size: 6pt;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	margin-top: 2mm;
+}
+
+.header-logo {
+	position: absolute;
+	left: 14mm; top: 7mm;
+	width: 113mm; height: 45mm;
+	object-fit: contain;
+	object-position: left center;
+}
+
+.header-title {
+	position: absolute;
+	left: 140mm; top: 7mm;
+	right: 115mm;
+	color: var(--white);
+	font-size: 20pt;
+	font-weight: 700;
+	line-height: 1.15;
+	text-align: center;
+}
+
+.header-subtitle {
+	position: absolute;
+	left: 140mm; top: 68mm;
+	right: 115mm;
+	color: var(--cyan);
+	font-size: 9pt;
+	font-weight: 700;
+	font-style: italic;
+	text-align: center;
+}
+
+/* ============================================================
+   AUTHOR STRIP
+   ============================================================ */
+
+.author-bar {
+	position: absolute;
+	left: 0; top: 121.5mm;
+	width: 100%; height: 35.5mm;
+	background: var(--light);
+	border-top: 2.2mm solid var(--teal);
+	display: flex;
+	align-items: center;
+	padding: 0 14mm;
+}
+
+.author-text {
+	color: var(--navy);
+	font-size: 6.5pt;
+	font-weight: 700;
+}
+
+/* ============================================================
+   CONTENT GRID
+   ============================================================ */
+
+.content {
+	position: absolute;
+	left: 0; top: 157mm;
+	width: 100%;
+	height: calc(var(--H) - 157mm - 24.4mm);
+	display: grid;
+	grid-template-columns: 296mm 296mm 296mm 297mm;
+	padding: 0 14mm;
+	column-gap: 7mm;
+}
+
+.col {
+	display: flex;
+	flex-direction: column;
+	gap: 5mm;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.footer {
+	position: absolute;
+	bottom: 0; left: 0;
+	width: 100%; height: 24.4mm;
+	background: var(--navy);
+	border-top: 2.2mm solid var(--teal);
+	display: flex;
+	align-items: center;
+	padding: 0 14mm;
+}
+
+.footer-left {
+	flex: 1;
+	color: var(--white);
+	font-size: 5.5pt;
+	font-weight: 700;
+}
+
+.footer-centre {
+	flex: 1;
+	text-align: center;
+	color: var(--cyan);
+	font-size: 5.5pt;
+	font-weight: 700;
+}
+
+.footer-right {
+	flex: 1;
+	text-align: right;
+	color: var(--white);
+	font-size: 5.5pt;
+	font-weight: 400;
+	opacity: 0.7;
+}
+
+/* ============================================================
+   HEADER QR CODE
+   ============================================================ */
+
+.header-qr {
+	position: absolute;
+	right: 110mm; top: 8mm;
+	width: 100mm; height: 100mm;
+}
+
+.header-qr img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+/* ============================================================
+   SECTION BLOCKS
+   ============================================================ */
+
+.section {
+	background: var(--white);
+}
+
+.section-header {
+	background: var(--navy);
+	padding: 2.5mm 5mm;
+	color: var(--white);
+	font-size: 8.5pt;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+}
+
+.section-teal-line {
+	height: 1.3mm;
+	background: var(--teal);
+}
+
+.section-body {
+	padding: 3mm 4mm;
+	font-size: 5pt;
+	color: var(--navy);
+	line-height: 1.45;
+}
+
+.section-body p {
+	margin-bottom: 2mm;
+}
+
+.section-body img {
+	width: 100%;
+}
+
+/* ============================================================
+   POSTER BLOCKQUOTE OVERRIDES (smaller scale)
+   ============================================================ */
+
+.bq {
+	border-left-width: 3mm;
+	padding: 2.5mm 3mm;
+	margin: 2mm 0;
+}
+
+.bq-text {
+	font-size: 5pt;
+}
+
+.bq-cite {
+	font-size: 4pt;
+}
+
+/* ============================================================
+   STAT BOXES (poster scale)
+   ============================================================ */
+
+.stat-row {
+	gap: 3mm;
+}
+
+.stat-box {
+	padding: 2mm 2mm 2.5mm;
+}
+
+.stat-num {
+	font-size: 14pt;
+}
+
+.stat-label {
+	font-size: 4pt;
+	margin-top: 1mm;
+	font-weight: 400;
+}
+
+/* ============================================================
+   AIMS & OBJECTIVES (poster scale)
+   ============================================================ */
+
+.aim-label {
+	font-size: 5pt;
+	font-weight: 700;
+	color: var(--teal2);
+	margin-bottom: 1.5mm;
+}
+
+.aim-text {
+	font-size: 5pt;
+	color: var(--navy);
+	margin-bottom: 2mm;
+}
+
+.obj-label {
+	font-size: 5pt;
+	font-weight: 700;
+	color: var(--teal2);
+	margin-bottom: 2mm;
+}
+
+.obj-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 2mm;
+	margin-bottom: 1.5mm;
+}
+
+.obj-num {
+	min-width: 5mm;
+	height: 5mm;
+	font-size: 4.5pt;
+	border-radius: 50%;
+}
+
+.obj-text {
+	font-size: 4.5pt;
+	color: var(--navy);
+	line-height: 1.4;
+}
+
+/* ============================================================
+   HARDWARE TABLE (poster scale)
+   ============================================================ */
+
+.hw-table {
+	max-width: 100%;
+	font-size: 4.5pt;
+}
+
+.hw-table th,
+.hw-table td {
+	padding: 1.5mm 2mm;
+}
+
+.hw-table td.spec {
+	font-size: 4pt;
+}
+
+.hw-table tfoot td.cost {
+	font-size: 5.5pt;
+}
+
+/* ============================================================
+   HOW IT WORKS STEPS (poster scale)
+   ============================================================ */
+
+.steps-row {
+	display: flex;
+	gap: 2.5mm;
+}
+
+.step-card {
+	flex: 1;
+	background: var(--light);
+	padding: 2.5mm;
+	display: flex;
+	flex-direction: column;
+	gap: 1.5mm;
+}
+
+.step-header {
+	display: flex;
+	align-items: center;
+	gap: 2mm;
+}
+
+.step-num {
+	min-width: 6mm;
+	height: 6mm;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--white);
+	font-size: 4.5pt;
+	font-weight: 700;
+	flex-shrink: 0;
+}
+
+.step-title {
+	font-size: 4pt;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.step-desc {
+	font-size: 3.8pt;
+	color: var(--navy);
+	line-height: 1.35;
+	padding-left: 8mm;
+}
+
+/* ============================================================
+   WIZARD
+   ============================================================ */
+
+.wiz-row {
+	display: flex;
+	gap: 3mm;
+}
+
+.wiz-item {
+	flex: 1;
+}
+
+.wiz-caption-label {
+	font-size: 4pt;
+	font-weight: 700;
+	color: var(--teal2);
+	margin-bottom: 1mm;
+}
+
+.wiz-caption-text {
+	font-size: 3.8pt;
+	color: var(--navy);
+	line-height: 1.35;
+}
+
+/* ============================================================
+   FINDINGS
+   ============================================================ */
+
+.finding-text {
+	font-size: 4.5pt;
+	font-weight: 700;
+	color: var(--navy);
+	margin-bottom: 2mm;
+}
+
+.result-label {
+	font-size: 4pt;
+	color: var(--slate);
+	margin-top: 1mm;
+	margin-bottom: 2mm;
+}
+
+/* ============================================================
+   CONCLUSION
+   ============================================================ */
+
+.conclusion-text {
+	font-size: 4.5pt;
+	color: var(--navy);
+	line-height: 1.5;
+}
+
+/* ============================================================
+   IMAGE CAPTIONS (poster scale)
+   ============================================================ */
+
+.img-caption {
+	font-size: 3.8pt;
+	margin-top: 1mm;
+}

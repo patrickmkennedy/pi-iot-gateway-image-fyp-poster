@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&display=swap');
+
+/* ============================================================
+   TOKENS
+   ============================================================ */
+
+:root {
+	--navy:  #0B1F3A;
+	--navy2: #13325E;
+	--teal:  #14B8A6;
+	--teal2: #0F766E;
+	--cyan:  #22D3EE;
+	--light: #F1F5F9;
+	--slate: #475569;
+	--green: #15803D;
+	--amber: #B45309;
+	--white: #FFFFFF;
+	--font:  'Lato', 'Arial', sans-serif;
+}
+
+/* ============================================================
+   TEAL ACCENT RULE
+   ============================================================ */
+
+.teal-rule {
+	height: 4px;
+	background: var(--teal);
+	flex-shrink: 0;
+}
+
+/* ============================================================
+   BLOCKQUOTE
+   ============================================================ */
+
+.bq {
+	background: var(--light);
+	border-left: 5px solid var(--teal);
+	padding: 14px 20px;
+	margin: 16px 0;
+	width: 100%;
+}
+
+.bq p,
+.bq-text {
+	font-weight: 700;
+	font-style: italic;
+	color: var(--navy);
+	margin: 0 0 4px 0;
+}
+
+.bq cite,
+.bq-cite {
+	font-size: 0.85em;
+	color: var(--slate);
+	font-style: normal;
+}
+
+/* ============================================================
+   STAT BOXES
+   ============================================================ */
+
+.stat-row {
+	display: flex;
+	gap: 20px;
+	width: 100%;
+}
+
+.stat-box {
+	flex: 1;
+	background: var(--light);
+	padding: 16px;
+	text-align: center;
+}
+
+.stat-num {
+	display: block;
+	font-weight: 900;
+	line-height: 1;
+}
+
+.stat-label {
+	color: var(--navy);
+	margin-top: 6px;
+}
+
+/* ============================================================
+   AIMS & OBJECTIVES
+   ============================================================ */
+
+.obj-num {
+	background: var(--teal);
+	color: var(--white);
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.obj-text strong {
+	color: var(--teal2);
+}
+
+/* ============================================================
+   HARDWARE TABLE
+   ============================================================ */
+
+.hw-table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.hw-table thead tr {
+	background: var(--navy2);
+	color: var(--white);
+}
+
+.hw-table th {
+	font-weight: 700;
+	text-align: left;
+}
+
+.hw-table th:last-child,
+.hw-table td.cost {
+	text-align: right;
+	font-weight: 700;
+}
+
+.hw-table tbody tr:nth-child(odd)  { background: var(--light); }
+.hw-table tbody tr:nth-child(even) { background: var(--white); }
+
+.hw-table td {
+	color: var(--navy);
+}
+
+.hw-table td.spec {
+	color: var(--slate);
+}
+
+.hw-table tfoot tr {
+	background: var(--teal);
+}
+
+.hw-table tfoot td {
+	color: var(--white);
+	font-weight: 700;
+}
+
+/* ============================================================
+   IMAGES
+   ============================================================ */
+
+img {
+	border: none;
+	box-shadow: none;
+	background: none;
+	margin: 0;
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+.img-caption {
+	color: var(--slate);
+	text-align: center;
+}

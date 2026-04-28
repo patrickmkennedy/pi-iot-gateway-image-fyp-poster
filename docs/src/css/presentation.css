@@ -1,0 +1,419 @@
+/* ============================================================
+   PRESENTATION - Reveal.js slide deck
+   Depends on: shared.css
+   ============================================================ */
+
+/* ============================================================
+   REVEAL OVERRIDES
+   ============================================================ */
+
+.reveal {
+	font-family: var(--font);
+	font-size: 32px;
+	color: var(--navy);
+}
+
+.reveal .slides section {
+	text-align: left;
+	padding: 0;
+	top: 0 !important;
+	height: 100%;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+	font-family: var(--font);
+	text-transform: none;
+	letter-spacing: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.reveal p,
+.reveal li {
+	font-size: 0.55em;
+	line-height: 1.6;
+	margin: 0 0 0.5em 0;
+}
+
+.reveal ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* ============================================================
+   SLIDE SHELL
+   ============================================================ */
+
+.slide {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.slide-header {
+	background: var(--navy);
+	padding: 14px 40px;
+	flex-shrink: 0;
+}
+
+.slide-header h2 {
+	color: var(--white);
+	font-size: 0.7em;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.slide-body {
+	flex: 1;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 30px 50px;
+	background: var(--white);
+}
+
+.slide-footer {
+	background: var(--navy);
+	padding: 8px 40px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.slide-footer span {
+	color: var(--white);
+	font-size: 0.32em;
+	opacity: 0.7;
+}
+
+.slide-footer .right {
+	color: var(--cyan);
+	opacity: 1;
+}
+
+/* ============================================================
+   IMAGE SLIDE SHELL
+   ============================================================ */
+
+.img-slide {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.img-body {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--white);
+	padding: 20px 40px;
+	overflow: hidden;
+}
+
+.img-body img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+.img-caption {
+	padding: 10px 40px 14px;
+	font-size: 0.38em;
+	flex-shrink: 0;
+}
+
+/* ============================================================
+   TITLE SLIDE
+   ============================================================ */
+
+.title-slide {
+	background: var(--navy);
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 22px;
+	padding: 50px;
+}
+
+.title-logo {
+	height: 70px;
+	object-fit: contain;
+}
+
+.title-badge {
+	width: 110px;
+	height: 110px;
+	border-radius: 50%;
+	background: var(--teal);
+	border: 3px solid var(--teal2);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.title-badge .b-main {
+	color: var(--white);
+	font-size: 0.72em;
+	font-weight: 900;
+	line-height: 1;
+}
+
+.title-badge .b-sub {
+	color: var(--white);
+	font-size: 0.28em;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	margin-top: 4px;
+}
+
+.title-h1 {
+	color: var(--white);
+	font-size: 1.1em;
+	font-weight: 900;
+	text-align: center;
+	line-height: 1.2;
+	max-width: 900px;
+}
+
+.title-sub {
+	color: var(--cyan);
+	font-size: 0.65em;
+	font-weight: 700;
+	font-style: italic;
+	text-align: center;
+}
+
+.title-author {
+	color: var(--light);
+	font-size: 0.44em;
+	text-align: center;
+	opacity: 0.8;
+	line-height: 1.8;
+}
+
+.title-author a {
+	color: var(--cyan);
+	text-decoration: none;
+}
+
+.title-author a:hover {
+	text-decoration: underline;
+}
+
+/* ============================================================
+   BODY TEXT
+   ============================================================ */
+
+.body-text {
+	font-size: 0.55em;
+	color: var(--navy);
+	line-height: 1.7;
+	max-width: 860px;
+	width: 100%;
+}
+
+.body-text p {
+	margin-bottom: 0.8em;
+}
+
+/* ============================================================
+   BLOCKQUOTE (presentation scale overrides)
+   ============================================================ */
+
+.bq {
+	max-width: 860px;
+}
+
+.bq p {
+	font-size: 0.55em;
+}
+
+.bq cite {
+	font-size: 0.42em;
+}
+
+/* ============================================================
+   AIMS & OBJECTIVES (presentation scale)
+   ============================================================ */
+
+.aim {
+	font-size: 0.52em;
+	font-weight: 700;
+	color: var(--teal2);
+	margin-bottom: 12px;
+	max-width: 860px;
+	width: 100%;
+}
+
+.aim span {
+	font-weight: 400;
+	color: var(--navy);
+}
+
+.obj-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+	max-width: 860px;
+}
+
+.obj-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.obj-num {
+	width: 26px;
+	height: 26px;
+	font-size: 0.44em;
+	margin-top: 2px;
+	border-radius: 50%;
+}
+
+/* ============================================================
+   TITLE SLIDE QR CODE
+   ============================================================ */
+
+.title-slide {
+	position: relative;
+	overflow: visible;
+}
+
+.title-qr {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	width: 90px;
+	height: 90px;
+	z-index: 10;
+}
+
+.title-qr img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	display: block;
+}
+
+.obj-text {
+	font-size: 0.5em;
+	color: var(--navy);
+	line-height: 1.5;
+}
+
+/* ============================================================
+   HARDWARE TABLE (presentation scale)
+   ============================================================ */
+
+.hw-table {
+	max-width: 700px;
+	font-size: 0.5em;
+}
+
+.hw-table th,
+.hw-table td {
+	padding: 8px 14px;
+}
+
+.hw-table td.spec {
+	font-size: 0.9em;
+}
+
+.hw-table tfoot td.cost {
+	font-size: 1.1em;
+}
+
+/* ============================================================
+   HOW IT WORKS STEPS (presentation scale)
+   ============================================================ */
+
+.steps-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr 1fr;
+	gap: 16px;
+	width: 100%;
+	max-width: 900px;
+}
+
+.step-card {
+	background: var(--light);
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.step-num {
+	width: 30px;
+	height: 30px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--white);
+	font-size: 0.5em;
+	font-weight: 700;
+}
+
+.step-label {
+	font-size: 0.42em;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+}
+
+.step-desc {
+	font-size: 0.4em;
+	color: var(--navy);
+	line-height: 1.4;
+}
+
+/* ============================================================
+   STAT BOXES (presentation scale)
+   ============================================================ */
+
+.stat-row {
+	gap: 20px;
+	margin-bottom: 24px;
+	max-width: 860px;
+}
+
+.stat-box {
+	padding: 16px;
+}
+
+.stat-num {
+	font-size: 1.4em;
+}
+
+.stat-label {
+	font-size: 0.38em;
+	margin-top: 6px;
+}
+
+/* ============================================================
+   CONCLUSION
+   ============================================================ */
+
+.conclusion-text {
+	font-size: 0.55em;
+	color: var(--navy);
+	line-height: 1.7;
+	max-width: 860px;
+	width: 100%;
+}
